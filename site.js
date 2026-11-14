@@ -1,5 +1,8 @@
 (() => {
   if (document.documentElement.classList.contains('maintenance')) return;
+  const siteLayout = document.querySelector('.site-layout');
+  siteLayout.removeAttribute('inert');
+  siteLayout.removeAttribute('aria-hidden');
   const sectionLinks = [...document.querySelectorAll('.section-rail a')];
   const sections = sectionLinks.map(link => document.querySelector(link.hash));
   let scrollUpdatePending = false;

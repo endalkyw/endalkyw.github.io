@@ -9,15 +9,19 @@
   <title>Endalk Y. Gebru — Circuit Design &amp; Automation</title>
   <link rel="icon" href="images/avatar.png" type="image/png">
   <link rel="stylesheet" href="main.css?v=20261011-profile-photo">
-  <script src="site.js?v=20261114-maintenance" defer></script>
+  <script src="site.js?v=20261114-frosted-cover" defer></script>
   <style>
     .maintenance-cover { display: none; }
     html.maintenance { scrollbar-gutter: auto; }
     html.maintenance body { margin: 0; overflow: hidden; background: #fff; }
-    html.maintenance body > :not(.maintenance-cover) { display: none !important; }
+    html.maintenance .skip-link { display: none; }
+    html.maintenance .site-layout {
+      position: fixed; top: 0; left: 0; right: 0;
+      filter: blur(10px); pointer-events: none; user-select: none;
+    }
     html.maintenance .maintenance-cover {
       position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
-      padding: 32px; background: rgba(255, 255, 255, .98); text-align: center;
+      padding: 32px; background: rgba(255, 255, 255, .62); text-align: center;
       color: #34423b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     }
     .maintenance-message { max-width: 340px; }
@@ -30,7 +34,10 @@
     .maintenance-cover p { margin: 0; font-size: 14px; line-height: 1.6; color: #748078; }
     @keyframes maintenance-turn { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { .maintenance-spinner { animation: none; } }
-    @media print { html.maintenance .maintenance-cover { position: static; min-height: 80vh; } }
+    @media print {
+      html.maintenance .site-layout { display: none; }
+      html.maintenance .maintenance-cover { position: static; min-height: 80vh; }
+    }
   </style>
 </head>
 <body>
@@ -42,7 +49,7 @@
     </div>
   </div>
   <a class="skip-link" href="#content">Skip to content</a>
-  <div class="site-layout" id="main">
+  <div class="site-layout" id="main" inert aria-hidden="true">
     <aside class="profile" aria-label="Profile">
       <!-- To switch back to the cartoon, change the image src to images/avatar.png. -->
       <a href="#main" class="portrait-link" aria-label="Back to introduction"><img class="portrait" src="images/profile-photo.png" alt="Endalk Y. Gebru" width="160" height="160"></a>
