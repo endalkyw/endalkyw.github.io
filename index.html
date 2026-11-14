@@ -35,7 +35,7 @@
       0%, 60%, 100% { transform: translateY(0); opacity: .45; }
       30% { transform: translateY(-12px); opacity: 1; }
     }
-    @media (prefers-reduced-motion: reduce) { .maintenance-dots span { animation: none; } }
+    /* Keep this explicitly requested, small maintenance animation playing. */
     @media print {
       html.maintenance .site-layout { display: none; }
       html.maintenance .maintenance-cover { position: static; min-height: 80vh; }
