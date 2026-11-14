@@ -24,16 +24,18 @@
       padding: 32px; background: rgba(255, 255, 255, .62); text-align: center;
       color: #34423b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     }
-    .maintenance-message { max-width: 340px; }
-    .maintenance-spinner {
-      display: block; width: 30px; height: 30px; margin: 0 auto 28px;
-      border: 2px solid #e7ebe8; border-top-color: #74877c; border-radius: 50%;
-      animation: maintenance-turn 1.4s linear infinite;
+    .maintenance-dots { display: flex; align-items: center; gap: 9px; height: 40px; }
+    .maintenance-dots span {
+      display: block; width: 7px; height: 7px; border-radius: 50%; background: #74877c;
+      animation: maintenance-bounce 1.5s ease-in-out infinite;
     }
-    .maintenance-cover h1 { margin: 0 0 10px; font-size: 22px; font-weight: 400; line-height: 1.4; letter-spacing: -.02em; }
-    .maintenance-cover p { margin: 0; font-size: 14px; line-height: 1.6; color: #748078; }
-    @keyframes maintenance-turn { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .maintenance-spinner { animation: none; } }
+    .maintenance-dots span:nth-child(2) { animation-delay: .15s; }
+    .maintenance-dots span:nth-child(3) { animation-delay: .3s; }
+    @keyframes maintenance-bounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+      30% { transform: translateY(-12px); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { .maintenance-dots span { animation: none; } }
     @media print {
       html.maintenance .site-layout { display: none; }
       html.maintenance .maintenance-cover { position: static; min-height: 80vh; }
@@ -41,11 +43,9 @@
   </style>
 </head>
 <body>
-  <div class="maintenance-cover" role="main" aria-labelledby="maintenance-title">
-    <div class="maintenance-message">
-      <span class="maintenance-spinner" aria-hidden="true"></span>
-      <h1 id="maintenance-title">Website being updated</h1>
-      <p>Please check back soon.</p>
+  <div class="maintenance-cover" role="main" aria-label="Website temporarily unavailable">
+    <div class="maintenance-dots" aria-hidden="true">
+      <span></span><span></span><span></span>
     </div>
   </div>
   <a class="skip-link" href="#content">Skip to content</a>
