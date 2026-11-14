@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en">
+<!-- Remove the maintenance class to reveal the website again. -->
+<html lang="en" class="maintenance">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,9 +9,38 @@
   <title>Endalk Y. Gebru — Circuit Design &amp; Automation</title>
   <link rel="icon" href="images/avatar.png" type="image/png">
   <link rel="stylesheet" href="main.css?v=20261011-profile-photo">
-  <script src="site.js?v=20261010-compact-projects" defer></script>
+  <script src="site.js?v=20261114-maintenance" defer></script>
+  <style>
+    .maintenance-cover { display: none; }
+    html.maintenance { scrollbar-gutter: auto; }
+    html.maintenance body { margin: 0; overflow: hidden; background: #fff; }
+    html.maintenance body > :not(.maintenance-cover) { display: none !important; }
+    html.maintenance .maintenance-cover {
+      position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+      padding: 32px; background: rgba(255, 255, 255, .98); text-align: center;
+      color: #34423b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    .maintenance-message { max-width: 340px; }
+    .maintenance-spinner {
+      display: block; width: 30px; height: 30px; margin: 0 auto 28px;
+      border: 2px solid #e7ebe8; border-top-color: #74877c; border-radius: 50%;
+      animation: maintenance-turn 1.4s linear infinite;
+    }
+    .maintenance-cover h1 { margin: 0 0 10px; font-size: 22px; font-weight: 400; line-height: 1.4; letter-spacing: -.02em; }
+    .maintenance-cover p { margin: 0; font-size: 14px; line-height: 1.6; color: #748078; }
+    @keyframes maintenance-turn { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .maintenance-spinner { animation: none; } }
+    @media print { html.maintenance .maintenance-cover { position: static; min-height: 80vh; } }
+  </style>
 </head>
 <body>
+  <div class="maintenance-cover" role="main" aria-labelledby="maintenance-title">
+    <div class="maintenance-message">
+      <span class="maintenance-spinner" aria-hidden="true"></span>
+      <h1 id="maintenance-title">Website being updated</h1>
+      <p>Please check back soon.</p>
+    </div>
+  </div>
   <a class="skip-link" href="#content">Skip to content</a>
   <div class="site-layout" id="main">
     <aside class="profile" aria-label="Profile">
