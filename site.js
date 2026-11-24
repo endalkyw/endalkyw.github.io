@@ -1,5 +1,5 @@
 (() => {
-  if (document.documentElement.classList.contains('maintenance')) return;
+  function initializeSite() {
   const siteLayout = document.querySelector('.site-layout');
   siteLayout.removeAttribute('inert');
   siteLayout.removeAttribute('aria-hidden');
@@ -63,4 +63,8 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') resetPreviews();
   });
+  }
+  if (document.documentElement.classList.contains('maintenance')) {
+    document.addEventListener('site:unlocked', initializeSite, { once: true });
+  } else initializeSite();
 })();
