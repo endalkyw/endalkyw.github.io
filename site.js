@@ -1,6 +1,12 @@
-(() => {
-  function initializeSite() {
+(function initializeSite() {
   const siteLayout = document.querySelector('.site-layout');
+  if (document.documentElement.classList.contains('maintenance')) {
+    siteLayout.setAttribute('inert', '');
+    siteLayout.setAttribute('aria-hidden', 'true');
+    document.addEventListener('site:unlocked', initializeSite, { once: true });
+    return;
+  }
+
   siteLayout.removeAttribute('inert');
   siteLayout.removeAttribute('aria-hidden');
   const sectionLinks = [...document.querySelectorAll('.section-rail a')];
@@ -63,8 +69,4 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') resetPreviews();
   });
-  }
-  if (document.documentElement.classList.contains('maintenance')) {
-    document.addEventListener('site:unlocked', initializeSite, { once: true });
-  } else initializeSite();
 })();

@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- Remove the maintenance class to reveal the website again. -->
-<html lang="en" class="maintenance">
+<!-- Add class="maintenance" to the html element to enable the swipe cover. -->
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
   <title>Endalk Y. Gebru — Circuit Design &amp; Automation</title>
   <link rel="icon" href="images/avatar.png" type="image/png">
   <link rel="stylesheet" href="main.css?v=20261011-profile-photo">
-  <script src="site.js?v=20261123-wave-unlock" defer></script>
+  <script src="site.js?v=public-profile" defer></script>
   <script src="maintenance.js?v=20261123-soft-glass" defer></script>
   <style>
     .maintenance-cover { display: none; }
@@ -69,7 +69,7 @@
     <span class="maintenance-status" role="status" aria-live="polite"></span>
   </div>
   <a class="skip-link" href="#content">Skip to content</a>
-  <div class="site-layout" id="main" inert aria-hidden="true">
+  <div class="site-layout" id="main">
     <aside class="profile" aria-label="Profile">
       <!-- To switch back to the cartoon, change the image src to images/avatar.png. -->
       <a href="#main" class="portrait-link" aria-label="Back to introduction"><img class="portrait" src="images/profile-photo.png" alt="Endalk Y. Gebru" width="160" height="160"></a>
@@ -102,7 +102,7 @@
         <div class="section-heading"><h2 id="research-title">Publications</h2><span class="section-note">Papers &amp; manuscripts</span></div>
         <div class="papers">
           <article class="paper">
-            <div class="venue"><span>DATE 2027</span><small>Submitted</small></div>
+            <div class="venue"><span>DATE 2027</span><small>Accepted</small></div>
             <div>
               <h3>Co-MiX: A Co-ordinated Multi-Agent Framework for MiXed-Signal IC Design from Intent to GDSII</h3>
               <p class="authors"><strong>E. Y. Gebru</strong>, R. Harjani, and S. S. Sapatnekar</p>
@@ -155,7 +155,7 @@
             </div>
           </article>
           <article class="paper">
-            <div class="venue"><span>IEEE TCAD</span><small>Under review</small></div>
+            <div class="venue"><span>IEEE TCAD</span><small>2nd round review</small></div>
             <div>
               <h3>Row-Based Layout Synthesis for Analog Circuits Using Height-Quantized Primitives</h3>
               <p class="authors"><strong>E. Y. Gebru</strong>, Ramprasath S., R. Harjani, and S. S. Sapatnekar</p>
@@ -325,9 +325,9 @@
           <article class="entry organization">
             <div>
               <h3>Cadence Design Systems</h3>
-              <p class="role">Analog EDA R&amp;D Intern</p>
+              <p class="role">Analog Automation R&amp;D Intern</p>
               <p class="meta">Summer 2025</p>
-              <p>Local LLM workflows for circuit retrieval and netlist generation in Virtuoso.</p>
+              <p>Used local LLMs and a local RAG pipeline to automate analog circuit instantiation in Virtuoso.</p>
             </div>
             <div class="organization-logo"><img src="images/logos/cadence.svg" alt="Cadence Design Systems logo" width="100" height="60"></div>
           </article>
