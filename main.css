@@ -42,7 +42,6 @@ h2 { margin: 0; font: 400 28px/1.25 Georgia, "Times New Roman", serif; letter-sp
 h3 { margin: 0; font-size: 16px; line-height: 1.45; font-weight: 600; }
 .papers { display: grid; gap: 17px; }
 .papers > * { display: grid; grid-template-columns: 106px minmax(0, 1fr); gap: 12px 20px; }
-.paper-group > .paper { grid-column: 2; }
 .paper h3 { font-size: 15px; line-height: 1.4; color: var(--text); }
 .venue { padding-top: 2px; font-size: 12px; line-height: 1.4; }
 .venue span, .venue a { color: var(--link); font-weight: 600; }
@@ -122,8 +121,6 @@ footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 4
   .section-heading { margin-bottom: 20px; gap: 10px; }
   .section-note { font-size: 12px; }
   .papers > * { grid-template-columns: minmax(0, 1fr); gap: 5px; }
-  .paper-group > .paper { grid-column: 1; }
-  .paper-group > .paper + .paper { margin-top: 7px; }
   .venue > :first-child { display: block; }
   .venue time, .venue small { display: inline; }
   .venue time + small::before { content: " · "; }
